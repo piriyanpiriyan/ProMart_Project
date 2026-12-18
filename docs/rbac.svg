@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460" font-family="Segoe UI, Arial, sans-serif">
+  <style>
+    .role { fill:#eef6ff; stroke:#2470a3; stroke-width:2; rx:8; }
+    .mid { fill:#f9f1fb; stroke:#7048a8; stroke-width:2; rx:8; }
+    .res { fill:#e9f7ee; stroke:#2e7d4f; stroke-width:2; rx:8; }
+    .lbl { font-weight:bold; fill:#1a3a5c; }
+    .sub { fill:#4a6a8a; font-size:12px; }
+    .edge { stroke:#555; stroke-width:1.5; }
+  </style>
+
+  <text x="60" y="40" font-weight="bold" font-size="15">Role-Based Access Control</text>
+
+  <!-- Roles -->
+  <rect class="role" x="30" y="70" width="150" height="50"/>
+  <text x="105" y="90" text-anchor="middle" class="lbl">Customer</text>
+  <text x="105" y="108" text-anchor="middle" class="sub">authenticated</text>
+
+  <rect class="role" x="30" y="180" width="150" height="50"/>
+  <text x="105" y="200" text-anchor="middle" class="lbl">Company</text>
+  <text x="105" y="218" text-anchor="middle" class="sub">role: company</text>
+
+  <rect class="role" x="30" y="290" width="150" height="50"/>
+  <text x="105" y="310" text-anchor="middle" class="lbl">Administrator</text>
+  <text x="105" y="328" text-anchor="middle" class="sub">role: admin</text>
+
+  <!-- Middleware -->
+  <rect class="mid" x="250" y="160" width="180" height="110"/>
+  <text x="340" y="185" text-anchor="middle" class="lbl">RoleMiddleware</text>
+  <text x="340" y="207" text-anchor="middle" class="sub">registered as route alias</text>
+  <text x="340" y="227" text-anchor="middle" class="sub">single point of change</text>
+  <text x="340" y="247" text-anchor="middle" class="sub">declarative on route groups</text>
+
+  <!-- Resources -->
+  <rect class="res" x="510" y="70" width="260" height="40"/>
+  <text x="640" y="95" text-anchor="middle" class="lbl">Search / profiles / inquiries</text>
+  <rect class="res" x="510" y="160" width="260" height="40"/>
+  <text x="640" y="185" text-anchor="middle" class="lbl">Company dashboard + listings</text>
+  <rect class="res" x="510" y="250" width="260" height="40"/>
+  <text x="640" y="275" text-anchor="middle" class="lbl">Admin moderation + users</text>
+
+  <line class="edge" x1="180" y1="95" x2="250" y2="185"/>
+  <line class="edge" x1="180" y1="205" x2="250" y2="205"/>
+  <line class="edge" x1="180" y1="315" x2="250" y2="250"/>
+  <line class="edge" x1="430" y1="185" x2="510" y2="90"/>
+  <line class="edge" x1="430" y1="205" x2="510" y2="180"/>
+  <line class="edge" x1="430" y1="245" x2="510" y2="270"/>
+
+  <rect x="30" y="400" width="740" height="34" rx="6" fill="#f7f9fb" stroke="#ccc"/>
+  
+</svg>

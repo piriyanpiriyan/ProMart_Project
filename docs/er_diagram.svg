@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .entity rect { fill:#e8f4fb; stroke:#2470a3; stroke-width:2; }
+      .rel rect { fill:#f3eefb; stroke:#7048a8; stroke-width:2; }
+      .attr rect { fill:#ffffff; stroke:#bbb; stroke-width:1; }
+      .key { font-weight:bold; }
+      text { dominant-baseline:middle; }
+      .tbltitle { font-weight:bold; fill:#1a3a5c; }
+      .pk { fill:#c62828; }
+    </style>
+  </defs>
+
+  <!-- Company entity -->
+  <g class="entity">
+    <rect x="40" y="40" width="220" height="210"/>
+    <text x="150" y="60" text-anchor="middle" class="tbltitle">Company</text>
+    <line x1="40" y1="72" x2="260" y2="72" stroke="#2470a3" stroke-width="1"/>
+    <text x="56" y="90" class="pk"># id [PK]</text>
+    <text x="56" y="116">slug</text>
+    <text x="56" y="142">company_name</text>
+    <text x="56" y="168">description</text>
+    <text x="56" y="194">city</text>
+    <text x="56" y="220">is_verified</text>
+    <text x="56" y="246">* category_id [FK]</text>
+  </g>
+
+  <!-- Category -->
+  <g class="rel">
+    <rect x="36" y="300" width="200" height="110"/>
+    <text x="136" y="320" text-anchor="middle" class="tbltitle">Category</text>
+    <line x1="36" y1="332" x2="236" y2="332" stroke="#7048a8" stroke-width="1"/>
+    <text x="52" y="352" class="pk"># id [PK]</text>
+    <text x="52" y="378">name</text>
+    <text x="52" y="404">slug</text>
+  </g>
+  <line x1="146" y1="250" x2="136" y2="300" stroke="#2470a3" stroke-width="2" marker-end="url(#crow1)"/>
+  <text x="158" y="272" font-size="12">1..*</text>
+
+  <!-- Listing -->
+  <g class="entity">
+    <rect x="330" y="40" width="220" height="160"/>
+    <text x="440" y="60" text-anchor="middle" class="tbltitle">Listing</text>
+    <line x1="330" y1="72" x2="550" y2="72" stroke="#2470a3" stroke-width="1"/>
+    <text x="346" y="92" class="pk"># id [PK]</text>
+    <text x="346" y="118">slug</text>
+    <text x="346" y="144">title</text>
+    <text x="346" y="170">is_approved</text>
+    <text x="346" y="196">* company_id [FK]</text>
+  </g>
+  <line x1="260" y1="150" x2="330" y2="120" stroke="#2470a3" stroke-width="2"/>
+  <text x="268" y="128" font-size="12">1..*</text>
+
+  <!-- Project -->
+  <g class="entity">
+    <rect x="330" y="240" width="220" height="140"/>
+    <text x="440" y="262" text-anchor="middle" class="tbltitle">Project</text>
+    <line x1="330" y1="274" x2="550" y2="274" stroke="#2470a3" stroke-width="1"/>
+    <text x="346" y="294" class="pk"># id [PK]</text>
+    <text x="346" y="320">title</text>
+    <text x="346" y="346">* company_id [FK]</text>
+  </g>
+  <line x1="260" y1="210" x2="330" y2="290" stroke="#2470a3" stroke-width="2"/>
+  <text x="278" y="248" font-size="12">1..*</text>
+
+  <!-- ProjectPhoto -->
+  <g class="entity">
+    <rect x="330" y="424" width="220" height="150"/>
+    <text x="440" y="446" text-anchor="middle" class="tbltitle">ProjectPhoto</text>
+    <line x1="330" y1="458" x2="550" y2="458" stroke="#2470a3" stroke-width="1"/>
+    <text x="346" y="478" class="pk"># id [PK]</text>
+    <text x="346" y="504">image_path</text>
+    <text x="346" y="530">* project_id [FK]</text>
+  </g>
+  <line x1="440" y1="380" x2="440" y2="424" stroke="#2470a3" stroke-width="2"/>
+  <text x="452" y="404" font-size="12">1..*</text>
+
+  <!-- Inquiry -->
+  <g class="entity">
+    <rect x="620" y="240" width="240" height="240"/>
+    <text x="740" y="262" text-anchor="middle" class="tbltitle">Inquiry</text>
+    <line x1="620" y1="274" x2="860" y2="274" stroke="#2470a3" stroke-width="1"/>
+    <text x="636" y="296" class="pk"># id [PK]</text>
+    <text x="636" y="322">subject</text>
+    <text x="636" y="348">name / phone / email</text>
+    <text x="636" y="374">message</text>
+    <text x="636" y="400">status</text>
+    <text x="636" y="426">* company_id [FK]</text>
+    <text x="636" y="452">* user_id [FK]</text>
+  </g>
+  <line x1="550" y1="310" x2="620" y2="330" stroke="#2470a3" stroke-width="2"/>
+  <text x="580" y="296" font-size="12">1..*</text>
+
+  <!-- User -->
+  <g class="entity">
+    <rect x="620" y="40" width="240" height="140"/>
+    <text x="740" y="60" text-anchor="middle" class="tbltitle">User</text>
+    <line x1="620" y1="72" x2="860" y2="72" stroke="#2470a3" stroke-width="1"/>
+    <text x="636" y="90" class="pk"># id [PK]</text>
+    <text x="636" y="116">name / email / phone</text>
+    <text x="636" y="142">password</text>
+    <text x="636" y="168">role</text>
+  </g>
+
+  <!-- Legend -->
+  <g>
+    <rect x="40" y="560" width="820" height="50" rx="6" fill="#f7f9fb" stroke="#ccc"/>
+    <text x="60" y="578" font-weight="bold">Legend</text>
+    <text x="60" y="598" class="pk">#</text>
+    <text x="82" y="598">primary key</text>
+    <text x="220" y="598"> * foreign key</text>
+    <text x="420" y="598">  1..* one-to-many relationship</text>
+  </g>
+</svg>
