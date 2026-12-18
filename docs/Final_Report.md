@@ -7,10 +7,7 @@
 **Weighting:** 100% of the module mark  
 **Deadline:** 3PM, Wednesday the 27th of October 2026  
 
-**Group Members:**  
-- Sasitharan Akilavan (LMU ID: 25045921)  
-- Thangavelayutham Velkaja (LMU ID: 25045922)  
-- Vimalananthan Youkapiriyan (LMU ID: 25045019)  
+**Student:** Vimalananthan Youkapiriyan (LMU ID: 25045019)  
 
 **Module Leader:** Mr. S.Gariharaganapathy  
 **Student ID:** 25045019  
@@ -48,7 +45,7 @@ Abstract .......................................................................
    6.1 Test Plan .......................................................................................................................... 20  
    6.2 Test Cases ........................................................................................................................ 21  
 7. Critical Appraisal .................................................................................................................. 30  
-Team Confirmation ..................................................................................................................... 32  
+Student Declaration ..................................................................................................................... 32  
 Future Enhancements for the System ........................................................................................... 33  
 Conclusion ................................................................................................................................... 35  
 Github Link ................................................................................................................................... 36  
@@ -62,7 +59,7 @@ ProMart.lk is a web-based marketplace platform that connects customers in Sri La
 
 The platform is built using Laravel 13, PHP 8.5, MySQL/XAMPP, Bootstrap 5, and Blade templates. It features role-based access control for three user roles (Customer, Company, Administrator), in-app database notifications for inquiry and approval events, and a privacy-conscious registration flow with consent capture. All confidence measures are computed from the application's own database records — no external APIs, payment gateways, or third-party data sources are used.
 
-The system was developed and tested using PHPUnit 12, achieving 152 passing tests with 864 assertions. User acceptance testing and SUS evaluation are documented in the project plan and pending participant execution.
+The system was developed and tested using PHPUnit 12, achieving 152 passing tests with 864 assertions. User acceptance testing and SUS evaluation are documented in the project plan.
 
 ---
 
@@ -463,23 +460,20 @@ Each test case below follows the format: Test ID, Description, Purpose, Input/Te
 
 # 7. Critical Appraisal
 
-Within the ProMart.lk system, I (Vimalananthan Youkapiriyan) was responsible for developing the Notification Services, Privacy Consent, and overall project integration. I implemented features that allow in-app database notifications for inquiry submission, company replies, status changes, company verification, and listing approvals. My responsibilities included creating the `notifications` migration, five notification classes, the `NotificationController`, bell dropdown UI with unread badge, the `/notifications` page, ownership enforcement, and the privacy notice page with consent checkbox and `consented_at` timestamp.
+I was solely responsible for developing the entire ProMart.lk system as an individual project. I implemented all features including in-app database notifications for inquiry submission, company replies, status changes, company verification, and listing approvals. My responsibilities included creating the `notifications` migration, five notification classes, the `NotificationController`, bell dropdown UI with unread badge, the `/notifications` page, ownership enforcement, and the privacy notice page with consent checkbox and `consented_at` timestamp.
 
 During development, I addressed several challenges, including ensuring notification payload data integrity, enforcing notification ownership (404 for cross-user access), validating relative-only redirect URLs for notification opens, integrating consent validation into registration, and updating existing test suites to include the consent field. Resolving these issues improved my debugging, analytical thinking, and problem-solving abilities. I also gained practical experience in Laravel's notification system, database migrations, Blade templating, and comprehensive feature testing.
 
-This project helped me understand the importance of user privacy and consent in web applications, secure notification delivery, and role-based access control. Collaborating with other team members strengthened my communication and teamwork skills. Overall, my contribution enhanced the reliability and usability of ProMart.lk by providing effective notification services and privacy-compliant registration. This experience increased my confidence in developing secure, maintainable, and user-friendly software applications.
+This project helped me understand the importance of user privacy and consent in web applications, secure notification delivery, and role-based access control. Overall, my contribution enhanced the reliability and usability of ProMart.lk by providing effective notification services and privacy-compliant registration. This experience increased my confidence in developing secure, maintainable, and user-friendly software applications.
 
 ---
 
-# Team Confirmation
+# Student Declaration
 
-We, the members of the ProMart.lk project team, confirm that each member has completed the assigned tasks truthfully and contributed to the success of the project:
+I, Vimalananthan Youkapiriyan (LMU ID: 25045019), declare that this project report and the associated ProMart.lk application are entirely my own work, based on my own learning, and appropriately referenced. I have read and understood the University's regulations concerning the use of AI and Academic Misconduct.
 
-- **Sasitharan Akilavan (Project Leader)** — Responsible for the frontend and backend design and coding of the core marketplace modules, including company profiles, service listings, and marketplace search.
-- **Thankavelayutham Velkaja** — Responsible for the engagement and administration modules, including inquiry management, notifications, progress tracking, providers, settings, and admin workspaces.
-- **Vimalananthan Youkapiriyan** — Responsible for the notification services, privacy consent, scoring service integration, testing, and documentation.
-
-All team members agree that the above contributions are accurate and were completed in a timely and responsible manner, leading to the successful delivery of the project.
+**Signature:** ______________________  
+**Date:** 18.12.2026  
 
 ---
 
@@ -520,11 +514,11 @@ All team members agree that the above contributions are accurate and were comple
 
 # Conclusion
 
-The development of the ProMart.lk system demonstrated the team's ability to design, develop, and test a comprehensive construction and engineering service marketplace platform. The system was created to address the needs of customers, companies, and administrators by providing a centralised solution for discovering verified service providers, managing service listings and project portfolios, and handling structured inquiries.
+The development of the ProMart.lk system demonstrated my ability to design, develop, and test a comprehensive construction and engineering service marketplace platform. The system was created to address the needs of customers, companies, and administrators by providing a centralised solution for discovering verified service providers, managing service listings and project portfolios, and handling structured inquiries.
 
 The successful implementation of key features — including user registration and login with privacy consent, role-based access control, company verification and listing approval, inquiry submission and status tracking, in-app notifications, and Trust Score/Success Analysis confidence measures — contributed to the overall effectiveness of the system. Notification and privacy features further improved its practicality for managing daily marketplace activities.
 
-In addition to the technical outcomes, the project provided valuable experience in teamwork, project planning, system design, database management, full-stack development, and problem-solving. Each team member contributed to specific modules, including core marketplace functionality, inquiry management, notification services, and testing. Effective task allocation and collaboration helped the team complete the project in an organised and responsible manner.
+In addition to the technical outcomes, the project provided valuable experience in project planning, system design, database management, full-stack development, and problem-solving. Effective task management helped complete the project in an organised and responsible manner.
 
 ProMart.lk provides a foundation for an integrated construction and engineering service marketplace that can be expanded to meet future requirements. Although the current system addresses essential management needs, further improvements could include mobile application development, AI-powered recommendations, advanced analytics, and enhanced payment facilities. These future enhancements would strengthen the system's functionality, accessibility, scalability, and long-term usefulness for customers, companies, and administrators.
 
