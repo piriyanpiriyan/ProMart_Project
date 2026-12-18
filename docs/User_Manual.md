@@ -68,6 +68,7 @@ Open the application address (for example `http://127.0.0.1:8000`). The top navi
    - **Account Type**: choose **Customer** or **Company**. The Administrator role cannot be self-selected.
    - Tick the consent checkbox confirming you agree to the **Privacy Notice** (the link opens `/privacy` in a new tab). Registration is rejected if this box is not ticked, and the time you consented is stored on your account.
 3. Click **Register**. You are logged in automatically and taken to your dashboard.
+   - If you registered as a **Company**, a welcome email is sent to your email address (in development, emails are written to the log file; configure SMTP in `.env` for production).
 
 > A company account does not yet have a public profile. After registering as a Company, your dashboard opens the **Create Your Company Profile** form (see [Section 4.1](#41-create-your-company-profile-onboarding)).
 
@@ -466,6 +467,9 @@ The bell only appears when you are signed in. If you have no unread notification
 
 **Are emails sent when an inquiry is submitted or replied to?**
 No. External email/SMS delivery is outside the project scope. Instead, the platform sends **in-app notifications** (top-bar bell and `/notifications`) to the company when an inquiry arrives, to the customer when a company replies or changes/closes an inquiry, and to companies when an administrator verifies them or approves a listing. All communication is recorded and viewed inside the platform dashboards.
+
+**Is a welcome email sent when I register as a Company?**
+Yes. When you register with the **Company** account type, a welcome email is sent to your email address. In development, emails are written to the log file (`storage/logs/laravel.log`); configure SMTP in `.env` for production. Customer registrations do not receive a welcome email.
 
 **How do I reset the demo data?**
 Run `php artisan migrate:fresh --seed`. **Warning: this erases all existing data** and is intended for development/demonstration only.

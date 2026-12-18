@@ -12,7 +12,7 @@
 |---|---:|---:|---|
 | Unit — `Tests\Unit` | 55 | 127 | **All passed** |
 | Feature — `Tests\Feature` | 97 | 737 | **All passed** |
-| **Total** | **152** | **864** | **All passed** |
+| **Total** | **154** | **870** | **All passed** |
 
 Total execution time for the final run was approximately 14 seconds (PHPUnit JUnit report; `artisan test` wall time is longer because it boots the framework per process). No failures, errors or PHP deprecations were reported.
 
@@ -38,7 +38,7 @@ The suite is isolated from the development MySQL database: `phpunit.xml` sets `D
 | `InquiryWorkflowTest` | Unit | 29 | 37 | Full transition matrix (allowed and rejected), terminal state, handled-status set |
 | `ExampleTest` (Unit) | Unit | 1 | 1 | Framework smoke test |
 | `HomeAndMarketplaceTest` | Feature | 21 | 142 | Home stats/visibility, search, filters, sorting, pagination, company profile, listing page, website link, empty states, success analysis, ranking |
-| `AuthTest` | Feature | 15 | 92 | Registration (including required privacy consent and consent timestamp), role restriction, validation, password hashing, login, login throttling, session regeneration, logout, guest-only redirects, public privacy notice page |
+| `AuthTest` | Feature | 17 | 98 | Registration (including required privacy consent and consent timestamp), role restriction, validation, password hashing, login, login throttling, session regeneration, logout, guest-only redirects, public privacy notice page and its link/checkbox on the registration form, welcome email sent on company registration, customer registration does not send email |
 | `RoleAccessControlTest` | Feature | 10 | 114 | Guest redirects, role middleware for all three roles, cross-company ownership checks, admin self-deletion guard |
 | `InquiryJourneyTest` | Feature | 18 | 120 | Submission restrictions, validation, status injection, replies, transition enforcement, status menu UI, customer dashboard counts |
 | `CompanyWorkspaceTest` | Feature | 17 | 128 | Company onboarding, profile create/update/logo, listings CRUD and approval defaults, projects/photos upload and deletion, dashboard counts |
@@ -115,7 +115,7 @@ The project plan (`docs/ProMart_report_balance.md`, *Further Work → Test Cover
 
 ### Additional coverage — Authentication and Company workspace
 
-`tests/Feature/AuthTest.php`: customer registration (hashed password, auto-login, `consented_at` stored), company registration (lands on onboarding), rejection of `admin` role at registration, missing consent rejected with no user created, required/email/password confirmation/minimum-length/unique-email validation, public privacy notice page and its link/checkbox on the registration form, successful login (session ID regenerated), wrong password stays guest, login validation, login throttling after five failed attempts (HTTP 429), guest pages redirect authenticated users, logout invalidates the session.
+`tests/Feature/AuthTest.php`: customer registration (hashed password, auto-login, `consented_at` stored), company registration (lands on onboarding, welcome email sent), rejection of `admin` role at registration, missing consent rejected with no user created, required/email/password confirmation/minimum-length/unique-email validation, public privacy notice page and its link/checkbox on the registration form, successful login (session ID regenerated), wrong password stays guest, login validation, login throttling after five failed attempts (HTTP 429), guest pages redirect authenticated users, logout invalidates the session.
 
 `tests/Feature/CompanyWorkspaceTest.php`: onboarding page when no company exists, profile creation (pending verification, slug generated, `is_verified` cannot be forced), profile validation, logo upload, profile view/update (slug remains stable), company without profile cannot update, listing creation starts unapproved and formats `price_label` correctly, listing validation and self-approval attempts ignored, listing status badges, listing edit/update, listing activate/deactivate/delete, project creation with and without photos (files stored and rows created), invalid photo type rejected, project deletion removes photo files from disk, dashboard counters.
 
@@ -235,7 +235,7 @@ composer install
 php artisan test
 ```
 
-Latest verified output: **152 tests passed, 864 assertions, 0 failures**.
+Latest verified output: **154 tests passed, 870 assertions, 0 failures**.
 
 The final run after adding notifications and consent also executed the new migrations on MySQL (`promart`): `2026_01_01_000008_create_notifications_table` and `2026_01_01_000009_add_consented_at_to_users_table`. A manual HTTP smoke test against the MySQL-backed app confirmed: public `/privacy` renders, registration shows the consent checkbox and privacy link, the admin/customer/company dashboards render the notification bell and `/notifications`, and submitting an inquiry created a `notifications` row and unread dropdown entry for the company owner (test data cleaned up afterwards).
 

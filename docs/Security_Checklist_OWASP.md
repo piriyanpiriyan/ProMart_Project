@@ -236,8 +236,9 @@ Detailed evidence and recommendations follow.
 | Notification read redirect only follows relative in-app URLs (not `//` protocol-relative external URLs) | `NotificationController::markAsRead`; sanity-checked manually | Passed |
 | Registration requires explicit privacy consent and records `consented_at` | `AuthTest::test_registration_requires_privacy_consent`, `AuthTest::test_customer_can_register` | Passed |
 | Notification routes require authentication | `NotificationsTest::test_guests_are_redirected_from_notification_routes` | Passed |
+| Welcome email sent on company registration; no email on customer registration | `AuthTest::test_company_registration_sends_welcome_email`, `AuthTest::test_customer_registration_does_not_send_welcome_email` | Passed |
 
-Full results: **152 tests, 864 assertions, all passing** (see `docs/Test_Coverage_Report.md`).
+Full results: **154 tests, 870 assertions, all passing** (see `docs/Test_Coverage_Report.md`).
 
 ---
 

@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Mail\CompanyRegistered;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class AuthTest extends TestCase
@@ -69,6 +71,42 @@ class AuthTest extends TestCase
         $this->assertSame('company', $user->role);
 
         $this->get('/dashboard')->assertOk()->assertSee('Create Your Company Profile');
+    }
+
+    public function test_company_registration_sends_welcome_email(): void
+    {
+        Mail::fake();
+
+        $this->post('/register', [
+            'name' => 'Builder Owner',
+            'email' => 'builder@example.test',
+            'password' => 'secret-password',
+            'password_confirmation' => 'secret-password',
+            'role' => 'company',
+            'consent' => '1',
+        ])->assertRedirect(route('dashboard'));
+
+        Mail::assertSent(CompanyRegistered::class, function ($mail) {
+            return $mail->user->email === 'builder@example.test'
+                && $mail->user->role === 'company';
+        });
+    }
+
+    public function test_customer_registration_does_not_send_welcome_email(): void
+    {
+        Mail::fake();
+
+        $this->post('/register', [
+            'name' => 'Nimal Perera',
+            'email' => 'nimal@example.test',
+            'phone' => '0771234567',
+            'password' => 'secret-password',
+            'password_confirmation' => 'secret-password',
+            'role' => 'customer',
+            'consent' => '1',
+        ])->assertRedirect(route('dashboard'));
+
+        Mail::assertNothingSent();
     }
 
     public function test_registration_rejects_admin_role_and_validation_errors(): void

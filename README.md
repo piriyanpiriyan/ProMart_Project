@@ -18,6 +18,7 @@ The application is a server-rendered Laravel application using Blade templates a
 - Submit an inquiry (with optional service listing) to a public company.
 - Track inquiry status (`new → contacted → replied → solved → closed`).
 - Receive in-app notifications (top-bar bell with unread count) when a company replies or changes the status of their inquiry.
+- Receive a welcome email upon registration as a Company.
 
 ### Company (`role: company`)
 - Onboarding form to create a company profile (stored unverified and pending admin approval).
@@ -53,6 +54,7 @@ Both scores are implemented in one place, `App\Services\CompanyScoringService`, 
 - Authenticated users see a **bell with an unread badge** in the navigation bar, a dropdown with their latest unread notifications, and a full **`/notifications`** page (paginated; open/mark one as read follows the notification's target page; **Mark all as read**). Users can only read or open their own notifications (others return 404).
 - Notification delivery is **in-app only** — no email/SMS provider is required or configured.
 - **Privacy Notice** at `/privacy` (linked from the registration form and every footer) explains what is collected, what is public, storage/security, cookies and user rights. The registration form requires a consent checkbox, and the consent timestamp is stored in `users.consented_at`.
+- **Welcome email** is sent to users who register as a Company (uses Laravel `log` mail driver in development; configure SMTP in `.env` for production).
 
 ## Technology Stack
 
@@ -205,7 +207,7 @@ tests/                     PHPUnit unit and feature tests
 
 ## Scope and Known Limitations
 
-- No external APIs, payment gateway, email/SMS delivery or production hosting are part of the agreed scope. Notifications are delivered in-app through Laravel's database notification channel (top-bar bell and `/notifications` page); no email is sent.
+- No external APIs, payment gateway, or production hosting are part of the agreed scope. Inquiry/reply notifications are delivered in-app only (no email). A welcome email is sent to users who register as a Company (configure SMTP in `.env` for production; uses `log` driver in development).
 - Confidence scores are computed only from platform records (no external reviews), and are explained as such to users.
 - Photos are stored on the local `public` disk (`storage/app/public`) rather than cloud object storage.
 - The seeded dataset uses generated SVG logos and project photos for demonstration; real deployments should replace them with actual company media.

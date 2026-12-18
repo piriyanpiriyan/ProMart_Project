@@ -241,7 +241,7 @@ Automated regression check (uses the in-memory SQLite test database):
 php artisan test
 ```
 
-Expected: 152 tests passing (864 assertions).
+Expected: 154 tests passing (870 assertions).
 
 ---
 
