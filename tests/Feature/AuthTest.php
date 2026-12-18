@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Mail\CompanyRegistered;
+use App\Mail\CustomerRegistered;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -92,7 +93,7 @@ class AuthTest extends TestCase
         });
     }
 
-    public function test_customer_registration_does_not_send_welcome_email(): void
+    public function test_customer_registration_sends_welcome_email(): void
     {
         Mail::fake();
 
@@ -106,7 +107,10 @@ class AuthTest extends TestCase
             'consent' => '1',
         ])->assertRedirect(route('dashboard'));
 
-        Mail::assertNothingSent();
+        Mail::assertSent(CustomerRegistered::class, function ($mail) {
+            return $mail->user->email === 'nimal@example.test'
+                && $mail->user->role === 'customer';
+        });
     }
 
     public function test_registration_rejects_admin_role_and_validation_errors(): void
@@ -247,7 +251,7 @@ class AuthTest extends TestCase
         $user = $this->user('customer');
 
         $this->actingAs($user)->get('/login')->assertRedirect();
-        $this->actingAs($user)->get('/register')->assertRedirect();
+        $this->actingAs($user)->get('/register')->AssertRedirect();
     }
 
     public function test_login_attempts_are_throttled(): void

@@ -68,7 +68,7 @@ Open the application address (for example `http://127.0.0.1:8000`). The top navi
    - **Account Type**: choose **Customer** or **Company**. The Administrator role cannot be self-selected.
    - Tick the consent checkbox confirming you agree to the **Privacy Notice** (the link opens `/privacy` in a new tab). Registration is rejected if this box is not ticked, and the time you consented is stored on your account.
 3. Click **Register**. You are logged in automatically and taken to your dashboard.
-   - If you registered as a **Company**, a welcome email is sent to your email address (in development, emails are written to the log file; configure SMTP in `.env` for production).
+   - A welcome email is sent to your email address (in development, emails are written to the log file; configure SMTP in `.env` for production).
 
 > A company account does not yet have a public profile. After registering as a Company, your dashboard opens the **Create Your Company Profile** form (see [Section 4.1](#41-create-your-company-profile-onboarding)).
 

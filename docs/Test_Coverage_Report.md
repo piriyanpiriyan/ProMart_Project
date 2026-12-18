@@ -38,7 +38,7 @@ The suite is isolated from the development MySQL database: `phpunit.xml` sets `D
 | `InquiryWorkflowTest` | Unit | 29 | 37 | Full transition matrix (allowed and rejected), terminal state, handled-status set |
 | `ExampleTest` (Unit) | Unit | 1 | 1 | Framework smoke test |
 | `HomeAndMarketplaceTest` | Feature | 21 | 142 | Home stats/visibility, search, filters, sorting, pagination, company profile, listing page, website link, empty states, success analysis, ranking |
-| `AuthTest` | Feature | 17 | 98 | Registration (including required privacy consent and consent timestamp), role restriction, validation, password hashing, login, login throttling, session regeneration, logout, guest-only redirects, public privacy notice page and its link/checkbox on the registration form, welcome email sent on company registration, customer registration does not send email |
+| `AuthTest` | Feature | 17 | 98 | Registration (including required privacy consent and consent timestamp), role restriction, validation, password hashing, login, login throttling, session regeneration, logout, guest-only redirects, public privacy notice page and its link/checkbox on the registration form, welcome email sent on company and customer registration |
 | `RoleAccessControlTest` | Feature | 10 | 114 | Guest redirects, role middleware for all three roles, cross-company ownership checks, admin self-deletion guard |
 | `InquiryJourneyTest` | Feature | 18 | 120 | Submission restrictions, validation, status injection, replies, transition enforcement, status menu UI, customer dashboard counts |
 | `CompanyWorkspaceTest` | Feature | 17 | 128 | Company onboarding, profile create/update/logo, listings CRUD and approval defaults, projects/photos upload and deletion, dashboard counts |

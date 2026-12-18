@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Mail\CompanyRegistered;
+use App\Mail\CustomerRegistered;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -41,9 +42,11 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        // Send welcome email to company registrants
+        // Send welcome email based on role
         if ($data['role'] === 'company') {
             Mail::to($user->email)->send(new CompanyRegistered($user));
+        } elseif ($data['role'] === 'customer') {
+            Mail::to($user->email)->send(new CustomerRegistered($user));
         }
 
         return redirect()->route('dashboard')->with('success', 'Welcome to ProMart.lk!');
